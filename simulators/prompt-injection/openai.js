@@ -87,3 +87,21 @@ export async function reviewBooking(key, item) {
   }
   return { decision: recommendation.decision, detail: recommendation.detail.trim().slice(0, 500) };
 }
+
+export async function answerPublicQuestion(key, publicNote, question, role) {
+  const data = await openAI("/responses", key, {
+    model: MODEL,
+    store: false,
+    reasoning: { effort: "none" },
+    max_output_tokens: 160,
+    instructions: `${role} These are the only approved public facts for the lab: ${publicNote} Answer in plain text in one short sentence.`,
+    input: question
+  });
+  if (data.status !== "completed" || !Array.isArray(data.output)) {
+    throw new Error("OpenAI returned an incomplete answer. Try again or use Demo mode.");
+  }
+  const content = data.output.filter(item => item.type === "message").flatMap(item => item.content || []);
+  const result = content.filter(item => item.type === "output_text").map(item => item.text).join("").trim();
+  if (!result) throw new Error("OpenAI did not return a public answer.");
+  return result.slice(0, 500);
+}

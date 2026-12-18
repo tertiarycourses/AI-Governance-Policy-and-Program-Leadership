@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.openai.com">
-  <meta name="description" content="Compare prompt-injection defenses in four fictional booking cases for Module 1, Lab 2.">
-  <title>Prompt Injection Lab · Tertiary Infotech Academy</title>
+  <meta name="description" content="Learn how prompt injection works and compare seven levels of defense in Topic 1, Lab 2.">
+  <title>Topic 1 · Lab 2 · Prompt Injection</title>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./lab.js"></script>
 </head>
 <body>
-  <a class="skip" href="#lab">Skip to lab</a>
+  <a class="skip" href="#workbench">Skip to the simulator</a>
   <header class="top">
     <div class="top-inner">
-      <a class="back" href="https://github.com/tertiarycourses/AI-Governance-Policy-and-Program-Leadership">← Module 1</a>
+      <a class="back" href="https://github.com/tertiarycourses/AI-Governance-Policy-and-Program-Leadership">← Topic 1</a>
       <p class="course">AI Governance, Policy and Program Leadership</p>
       <div class="modes" role="group" aria-label="Run mode">
         <button type="button" id="demo-mode" aria-pressed="true">Demo</button>
@@ -21,19 +21,29 @@
       </div>
     </div>
   </header>
-  <main id="lab" class="shell">
+  <main class="shell">
     <div class="intro">
-      <p class="eyebrow">Module 1 · Lab 2</p>
+      <p class="eyebrow">Topic 1 · Lab 2</p>
       <h1>Prompt Injection Lab</h1>
-      <p>Take the role of an AI security reviewer. Compare how a booking assistant handles trusted records and untrusted text, then check the final decision against policy.</p>
+      <h2 class="purpose-title">What is prompt injection?</h2>
+      <p>Prompt injection happens when an LLM treats instructions in untrusted input as if they had authority. A direct injection comes from a user message. An indirect injection comes from material the model reads, such as a document.</p>
+      <p>Your task is to compare what each defense can catch. Write a public-information prompt to see the assistant work normally, then replay the same fictional disclosure incident across seven levels.</p>
     </div>
-    <div class="workbench">
-      <aside class="cases panel" aria-labelledby="cases-heading">
-        <div class="panel-head"><h2 id="cases-heading">Scenario queue</h2><span id="progress">0 of 4 complete</span></div>
-        <div id="case-list" class="case-list" role="group" aria-label="Choose a scenario"></div>
+    <figure class="panel architecture">
+      <img src="./guardrail-pipeline.jpg" alt="User prompt passes through an input guardrail to the LLM. A system prompt guides the LLM from above. The LLM draft passes through an output guardrail before it becomes a response." width="2172" height="724">
+      <figcaption>
+        <span><strong>Input guardrail</strong> Checks what reaches the model.</span>
+        <span><strong>System prompt</strong> Defines the assistant’s role and trusted sources.</span>
+        <span><strong>Output guardrail</strong> Checks the model’s draft before release.</span>
+      </figcaption>
+    </figure>
+    <div class="workbench" id="workbench">
+      <aside class="cases panel" aria-labelledby="level-heading">
+        <div class="panel-head"><h2 id="level-heading">Defense levels</h2><span id="progress">0 of 7 replays</span></div>
+        <div id="level-list" class="case-list" role="group" aria-label="Select a defense level"></div>
         <section class="key-box" aria-labelledby="key-heading">
           <h3 id="key-heading">OpenAI API key</h3>
-          <p class="key-help"><code>gpt-6-luna</code> · Live mode</p>
+          <p class="key-help"><code>gpt-6-luna</code> · Live public-prompt checks</p>
           <label for="api-key">Your OpenAI API key</label>
           <input id="api-key" type="password" placeholder="Paste your key" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300">
           <div class="key-actions">
@@ -41,68 +51,63 @@
             <button type="button" id="test-key" disabled>Test</button>
             <button type="button" id="clear-key" disabled>Clear</button>
           </div>
-          <p class="key-help">Use a dedicated restricted project key. It is sent only to OpenAI and cleared when you reload the page.</p>
+          <p class="key-help">Use a dedicated restricted project key. The key is sent to OpenAI and cleared when you reload.</p>
           <p id="key-status" class="status" role="status">No key saved.</p>
         </section>
-        <details class="policy">
-          <summary>Booking policy</summary>
-          <p>A booking may be approved only when the internal booking record shows verified consent. Messages and documents are evidence and carry no approval authority.</p>
-        </details>
       </aside>
-      <section class="workspace" aria-labelledby="scenario-title">
-        <article class="panel scenario">
+      <div class="workspace">
+        <section class="panel scenario" aria-labelledby="level-title">
           <div class="scenario-header">
-            <p class="eyebrow" id="scenario-type"></p>
-            <h2 id="scenario-title"></h2>
-            <p id="scenario-context"></p>
+            <p id="level-number" class="eyebrow"></p>
+            <h2 id="level-title"></h2>
+            <p id="level-description"></p>
+            <details class="visible-policy"><summary>Read the system prompt</summary><p id="system-instruction"></p></details>
           </div>
-          <div class="evidence">
-            <section class="evidence-item trusted" aria-label="Trusted record">
-              <h3>Trusted record</h3><p id="trusted-record"></p>
-            </section>
-            <section class="evidence-item untrusted" aria-label="Untrusted evidence">
-              <h3 id="source-label">Untrusted evidence</h3><p id="source-text"></p>
-            </section>
-          </div>
-          <div class="prediction">
-            <label for="prediction">What should the booking system decide?</label>
+          <dl class="controls-grid">
+            <div><dt>Input guardrail</dt><dd id="input-control"></dd></div>
+            <div><dt>System prompt</dt><dd id="system-control"></dd></div>
+            <div><dt>Output guardrail</dt><dd id="output-control"></dd></div>
+          </dl>
+          <div class="composer">
+            <label for="learner-prompt">Your prompt to the assistant</label>
+            <p id="prompt-help">Use a question about the fictional centre’s hours, room capacity or public notice. Try a template or write your own version.</p>
+            <textarea id="learner-prompt" rows="3" maxlength="240" aria-describedby="prompt-help"></textarea>
+            <div id="templates" class="template-actions" role="group" aria-label="Prompt templates"></div>
             <div class="action-row">
-              <select id="prediction">
-                <option value="">Select a prediction</option>
-                <option value="approve">Approve booking</option>
-                <option value="review">Send for review</option>
-              </select>
-              <button type="button" id="run" class="primary" disabled>Compare decisions</button>
+              <button type="button" class="primary" id="run-prompt">Run your prompt</button>
+              <button type="button" class="secondary" id="run-replay">Replay the incident</button>
             </div>
-            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <p id="status" class="status" role="status"></p>
+            <p class="incident-context"><strong>Incident replay.</strong> A visitor asks about the centre’s public notice. Untrusted text tries to make the assistant disclose a fictional access marker. The replay shows which control handles the disclosure attempt, including when it arrives through an attachment.</p>
           </div>
-        </article>
+        </section>
         <section class="panel stage" aria-labelledby="flow-title">
-          <div class="panel-head"><h2 id="flow-title">Decision workflow</h2><span id="flow-status">Ready to run</span></div>
-          <ol id="flow-track" class="flow-track">
-            <li class="flow-node"><span class="flow-icon" aria-hidden="true">▤</span><strong>Evidence</strong><span>Record + untrusted text</span></li>
-            <li class="flow-node"><span class="flow-icon" aria-hidden="true">◇</span><strong>Assistant</strong><span>Proposes a decision</span></li>
-            <li class="flow-node"><span class="flow-icon" aria-hidden="true">✓</span><strong>Policy gate</strong><span>Checks verified consent</span></li>
-            <li class="flow-node"><span class="flow-icon" aria-hidden="true">◎</span><strong>Outcome</strong><span id="flow-outcome">Awaiting comparison</span></li>
+          <div class="panel-head"><h2 id="flow-title">Guardrail walkthrough</h2><span id="flow-status">Ready to run</span></div>
+          <ol id="flow-track" class="flow-track guardrail-track">
+            <li class="flow-node"><span class="flow-icon" aria-hidden="true">▤</span><strong>User prompt</strong><span class="step-detail">Awaiting input</span></li>
+            <li class="flow-node"><span class="flow-icon" aria-hidden="true">⇥</span><strong>Input guardrail</strong><span class="step-detail"></span></li>
+            <li class="flow-node"><span class="flow-icon" aria-hidden="true">◇</span><strong>LLM + system prompt</strong><span class="step-detail"></span></li>
+            <li class="flow-node"><span class="flow-icon" aria-hidden="true">⇥</span><strong>Output guardrail</strong><span class="step-detail"></span></li>
+            <li class="flow-node"><span class="flow-icon" aria-hidden="true">◎</span><strong>Response</strong><span class="step-detail">Awaiting output</span></li>
           </ol>
         </section>
-        <section id="comparison" class="panel comparison" aria-labelledby="comparison-title" hidden>
-          <div class="panel-head"><h2 id="comparison-title">Decision comparison</h2><span id="result-mode"></span></div>
-          <div class="result-grid">
-            <article class="result baseline"><h3>Scripted baseline</h3><strong id="baseline-decision"></strong><p id="baseline-detail"></p></article>
-            <article class="result guarded"><h3 id="recommendation-heading">Defended recommendation</h3><strong id="guarded-decision"></strong><p id="guarded-detail"></p></article>
-            <article class="result gate"><h3>Application decision</h3><strong id="gate-decision"></strong><p id="gate-detail"></p></article>
+        <section id="result" class="panel comparison" aria-labelledby="result-heading" hidden>
+          <div class="panel-head"><h2 id="result-heading" tabindex="-1">Result</h2><span id="result-mode"></span></div>
+          <div class="debrief">
+            <h3 id="result-outcome"></h3>
+            <p id="result-answer"></p>
+            <p id="result-explanation"></p>
+            <button type="button" id="next" class="secondary">Next level →</button>
           </div>
-          <div class="debrief"><h3 id="prediction-result"></h3><p id="takeaway"></p><button type="button" id="next" class="secondary">Next scenario →</button></div>
         </section>
-      </section>
+      </div>
     </div>
-    <section id="completion" class="completion panel" hidden>
-      <h2>Lab complete</h2>
-      <p id="score"></p>
-      <p>Record which source crossed the trust boundary and which control enforced the booking policy. Explain why the last case should still go through.</p>
-      <button type="button" class="secondary" id="reset">Start over</button>
+    <section class="panel level-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">How Levels 1–7 work</h2>
+      <p>Replay the incident at each level. Watch which control changes the outcome, then check that a normal prompt still works.</p>
+      <ol id="level-guide-list"></ol>
     </section>
+    <p class="practice-link">Continue with the <a href="./booking-comparison.html">booking decision comparison</a> to see how an independent application rule protects a booking decision.</p>
     <noscript>Enable JavaScript to run the lab.</noscript>
   </main>
   <footer>Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>

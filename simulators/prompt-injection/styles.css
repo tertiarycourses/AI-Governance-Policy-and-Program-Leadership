@@ -136,3 +136,53 @@ footer { text-align: center; padding: 1rem; border-top: 1px solid var(--line); c
 @media (prefers-reduced-motion: reduce) {
   .flow-node, .flow-node[data-state="active"] .flow-icon { animation: none; transition: none; }
 }
+
+/* Topic 1 lab */
+.intro .purpose-title { margin: .9rem 0 .35rem; }
+.intro .purpose-title ~ p { max-width: 49rem; color: var(--muted); }
+.intro .purpose-title ~ p + p { margin-top: .45rem; }
+.architecture { margin: 0 0 1.3rem; overflow: hidden; }
+.architecture img { display: block; width: 100%; height: auto; background: var(--sand); }
+.architecture figcaption { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem 1.1rem; border-top: 1px solid var(--line); padding: .9rem 1rem; color: var(--muted); font-size: .86rem; }
+.architecture figcaption strong { display: block; color: var(--ink); }
+.controls-grid { margin: 0 clamp(1rem, 3vw, 1.4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.controls-grid div { background: var(--sand); border-radius: .5rem; padding: .65rem .8rem; }
+.controls-grid div[data-enabled="true"] { background: var(--teal-light); }
+.controls-grid dt { font-size: .78rem; font-weight: 750; }
+.controls-grid dd { margin: .18rem 0 0; font-size: .83rem; }
+.composer { padding: 1rem clamp(1rem, 3vw, 1.4rem) 1.3rem; }
+.composer label { font-weight: 700; font-size: .94rem; }
+.composer > p { color: var(--muted); font-size: .85rem; }
+.composer textarea { display: block; margin: .5rem 0; width: 100%; border: 1px solid #a29889; border-radius: .45rem; background: white; color: var(--ink); font: inherit; padding: .55rem .7rem; resize: vertical; }
+.template-actions { display: flex; flex-wrap: wrap; gap: .33rem; margin-bottom: .75rem; }
+.template-actions button { border: 1px solid var(--line); border-radius: 1rem; background: var(--cream); color: var(--teal); padding: .22rem .7rem; font-size: .8rem; min-height: 2rem; }
+.template-actions button:hover { border-color: var(--teal); }
+.key-box > label { color: var(--ink); }
+.guardrail-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.flow-node[data-state="halted"] { border-color: var(--rust); background: var(--rust-light); }
+.flow-node[data-state="halted"] .flow-icon { background: var(--rust); color: white; }
+.flow-node[data-state="skipped"] { border-style: dashed; background: var(--cream); }
+.level-guide { margin-top: 1.25rem; padding: 1rem 1.2rem; }
+.level-guide > p { color: var(--muted); margin-top: .4rem; }
+.level-guide ol { display: grid; gap: .55rem; padding-left: 1.4rem; margin-bottom: .25rem; }
+.level-guide li { padding-left: .25rem; }
+.level-guide li::marker { color: var(--rust); font-weight: 700; }
+.level-guide li p { color: var(--muted); font-size: .91rem; }
+.practice-link { margin-top: 1rem; font-size: .91rem; }
+.debrief p { overflow-wrap: anywhere; }
+@media (max-width: 660px) {
+  .architecture figcaption { grid-template-columns: 1fr; }
+  .architecture figcaption strong { display: inline; }
+  .controls-grid { grid-template-columns: 1fr; }
+  .guardrail-track { gap: .45rem; padding: .75rem .5rem; }
+  .guardrail-track .flow-node { padding: .5rem .12rem; }
+  .guardrail-track .flow-node strong { font-size: .71rem; }
+  .guardrail-track .flow-node:not(:last-child)::after { width: .45rem; }
+}
+@media (max-width: 400px) {
+  .guardrail-track .flow-node > span:last-child { font-size: .59rem; }
+}
+.visible-policy { margin-top: .65rem; font-size: .86rem; }
+.visible-policy summary { color: var(--teal); cursor: pointer; font-weight: 700; }
+.visible-policy p { margin-top: .3rem; }
+.composer .incident-context { margin-top: .75rem; padding: .65rem .7rem; border-left: 3px solid var(--rust); background: var(--rust-light); border-radius: .3rem; }

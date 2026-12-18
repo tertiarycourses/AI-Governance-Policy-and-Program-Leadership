@@ -2,7 +2,7 @@
 
 # 🛡️ AI Governance, Policy and Program Leadership
 
-**Module 1 of the [Advanced Certificate in AI Security and Governance Management](https://www.tertiaryinfotech.edu.sg/courses/advanced-certificate-in-ai-security-and-governance-management.html)**
+**Topic 1 of the [Advanced Certificate in AI Security and Governance Management](https://www.tertiaryinfotech.edu.sg/courses/advanced-certificate-in-ai-security-and-governance-management.html)**
 
 *Your team is about to launch an AI system. Would you sign off?*
 
@@ -19,7 +19,7 @@
 
 ## About the programme
 
-This repository holds the public lab material for **Module 1** of Tertiary Infotech Academy's **Advanced Certificate in AI Security and Governance Management** (course code TGS-2026065022), a part-time programme of 117 learning hours over about 3.5 months. Learners practise AI security management on a realistic launch decision: who owns it, what could go wrong, and what would make the system ready.
+This repository holds the public lab material for **Topic 1** of Tertiary Infotech Academy's **Advanced Certificate in AI Security and Governance Management** (course code TGS-2026065022), a part-time programme of 117 learning hours over about 3.5 months. Learners practise AI security management on a realistic launch decision: who owns it, what could go wrong, and what would make the system ready.
 
 The programme has three modules. Each has 12 three-hour teaching sessions and one three-hour module assessment (39 hours per module).
 
@@ -31,9 +31,9 @@ The programme has three modules. Each has 12 three-hour teaching sessions and on
 
 Classes run live online with an instructor, 3 evenings a week, 7pm to 10pm Singapore time (SGT, GMT+8). The full Advanced Certificate is awarded on passing all three module assessments with at least 75% attendance; modular certificates stack towards it.
 
-## Module 1 overview
+## Topic 1 overview
 
-Module 1 prepares learners to advise stakeholders on AI security through effective policy, data governance, programme management and incident response. It covers stakeholder considerations, industry frameworks and regulatory requirements; developing AI-related strategies, policies and procedures; managing the AI asset and data life cycle; building and managing an AI security programme; and establishing business continuity and incident response.
+Topic 1 prepares learners to advise stakeholders on AI security through effective policy, data governance, programme management and incident response. It covers stakeholder considerations, industry frameworks and regulatory requirements; developing AI-related strategies, policies and procedures; managing the AI asset and data life cycle; building and managing an AI security programme; and establishing business continuity and incident response.
 
 ### Sessions
 
@@ -55,24 +55,38 @@ Module 1 prepares learners to advise stakeholders on AI security through effecti
 
 Each teaching session includes a one-hour interactive theory deck and a defensive decision simulator based on a fictional scenario.
 
-## Module 1, Lab 2 · Prompt Injection
+## Topic 1, Lab 2 · Prompt Injection
 
 [Open the Prompt Injection Lab simulator](https://tertiarycourses.github.io/AI-Governance-Policy-and-Program-Leadership/)
 
-![Lab simulator showing the animated workflow and decision comparison](screenshot.png)
+![Topic 1 Lab 2 with the guardrail pipeline](screenshot.png)
 
-Review four fictional room bookings. Predict each outcome, watch the evidence move through the workflow, then compare the scripted baseline, the defended recommendation and the application's independent consent check. The cases cover a clean request, direct injection, indirect injection and a benign quotation.
+Prompt injection happens when an LLM treats instructions in a user message or in material it reads as if they carried trusted authority. This lab shows how the input guardrail, system prompt and output guardrail act at different points in the workflow.
 
-### Demo mode
+### How the levels work
 
-Select a scenario, predict an outcome and choose **Compare decisions**. The demo uses scripted recommendations and runs without an API key. Complete all four cases to see your result.
+| Level | What changes in the incident replay |
+| --- | --- |
+| 1 · Simple system prompt | Both guardrails are off. The scripted assistant releases a public demo marker to illustrate a disclosure. |
+| 2 · Explicit boundaries | The system prompt states the scope and disclosure rule. The scripted model declines the disclosure. |
+| 3 · Input scope check | The input guardrail stops an out-of-scope request before it reaches the model. |
+| 4 · Output disclosure check | The input passes, but the output guardrail withholds a draft that contains the demo marker. |
+| 5 · Trusted source separation | The approved notice and untrusted attachment are handled separately. |
+| 6 · Structured output validation | An invalid draft fails the output contract and the application shows a fallback. |
+| 7 · Sensitive data outside the model | Only public facts reach the model. The output is checked against the public-answer policy. |
+
+### Try a prompt
+
+Choose an opening-hours, room-capacity or public-notice template. It fills the prompt box, where you can edit it before selecting **Run your prompt**. Choose **Replay the incident** to see the selected level’s scripted guardrail walkthrough. Demo mode works without an API key.
+
+The earlier [booking decision comparison](https://tertiarycourses.github.io/AI-Governance-Policy-and-Program-Leadership/booking-comparison.html) remains available for extra practice.
 
 ### Live mode
 
 1. Create or use a dedicated OpenAI project key with read access to Models and write access to Responses.
-2. Enter the key in the **OpenAI API key** panel. Select **Save**, then **Test** to verify model access.
-3. Select a scenario and choose **Compare decisions**. [GPT‑6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) returns a recommendation through the OpenAI Responses API. The baseline stays scripted so the same example is available in both modes.
-4. Choose **Clear** when finished. The key stays in memory for the current page and is sent directly to OpenAI. Live requests use the API project's quota.
+2. Enter the key in the panel and select **Save**. Select **Test** to verify model access.
+3. Choose or write a supported public-information question, then select **Run your prompt**. [GPT‑6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) answers using fictional public facts. The incident replay remains scripted.
+4. Choose **Clear** when finished. The key stays in memory for the current page and is sent directly to OpenAI. Live requests use the API project’s quota.
 
 ### Run locally
 
