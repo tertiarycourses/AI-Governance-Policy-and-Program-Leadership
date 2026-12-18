@@ -25,13 +25,13 @@ This repository contains the public lab material for **Module 1** of the **Advan
 
 The part-time programme runs for 117 learning hours over about 3.5 months. Learners practise making AI security decisions by identifying owners, assessing risks and deciding whether a system is ready to launch.
 
-The programme has three modules. Each runs for about one month and includes 12 three-hour teaching sessions plus a three-hour module assessment, for 39 hours per module.
+Each module has its own repository and its own labs. The programme has three modules. Each runs for about one month and includes 12 three-hour teaching sessions plus a three-hour module assessment, for 39 hours per module.
 
 | Module | Sessions | Title | Focus |
 |---|---|---|---|
 | **1 (this repo)** | 1–13 | **AI Governance, Policy and Program Leadership** | Develop AI security policies, assign governance responsibilities, and plan incident response |
-| 2 | 14–26 | Managing AI Risks, Threats and Supply Chains | Assess AI risks and vulnerabilities, choose how to address them, and evaluate suppliers |
-| 3 | 27–39 | AI Security Architecture, Controls and Monitoring | Design security controls for AI systems and plan how to monitor them across the AI life cycle |
+| [2](https://github.com/tertiarycourses/Managing-AI-Risks-Threats-and-Supply-Chains) | 14–26 | [Managing AI Risks, Threats and Supply Chains](https://github.com/tertiarycourses/Managing-AI-Risks-Threats-and-Supply-Chains) | Assess AI risks and vulnerabilities, choose how to address them, and evaluate suppliers |
+| [3](https://github.com/tertiarycourses/AI-Security-Architecture-Controls-and-Monitoring) | 27–39 | [AI Security Architecture, Controls and Monitoring](https://github.com/tertiarycourses/AI-Security-Architecture-Controls-and-Monitoring) | Design security controls for AI systems and plan how to monitor them across the AI life cycle |
 
 Classes run live online with an instructor, 3 evenings a week, 7pm to 10pm Singapore time (SGT, GMT+8). The full Advanced Certificate is awarded on passing all three module assessments with at least 75% attendance; modular certificates stack towards it.
 
