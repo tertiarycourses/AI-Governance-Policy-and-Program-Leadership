@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🛡️ AI Governance, Policy and Program Leadership
+# Advanced Certificate in AI Security and Governance Management
 
-**Topic 1 of the [Advanced Certificate in AI Security and Governance Management](https://www.tertiaryinfotech.edu.sg/courses/advanced-certificate-in-ai-security-and-governance-management.html)**
+## Module 1 · AI Governance, Policy and Program Leadership
+
+**PEI course offered by Tertiary Infotech Academy**
 
 *Your team is about to launch an AI system. Would you sign off?*
 
@@ -19,7 +21,9 @@
 
 ## About the programme
 
-This repository holds the public lab material for **Topic 1** of Tertiary Infotech Academy's **Advanced Certificate in AI Security and Governance Management** (course code TGS-2026065022), a part-time programme of 117 learning hours over about 3.5 months. Learners practise AI security management on a realistic launch decision: who owns it, what could go wrong, and what would make the system ready.
+This repository contains the public lab material for **Module 1** of the **Advanced Certificate in AI Security and Governance Management** (TGS-2026065022). Module 1 covers several topics and includes multiple labs. **Lab 2 focuses on prompt injection.**
+
+The part-time programme runs for 117 learning hours over about 3.5 months. Learners practise making AI security decisions by identifying owners, assessing risks and deciding whether a system is ready to launch.
 
 The programme has three modules. Each has 12 three-hour teaching sessions and one three-hour module assessment (39 hours per module).
 
@@ -31,9 +35,9 @@ The programme has three modules. Each has 12 three-hour teaching sessions and on
 
 Classes run live online with an instructor, 3 evenings a week, 7pm to 10pm Singapore time (SGT, GMT+8). The full Advanced Certificate is awarded on passing all three module assessments with at least 75% attendance; modular certificates stack towards it.
 
-## Topic 1 overview
+## Module 1 overview
 
-Topic 1 prepares learners to advise stakeholders on AI security through effective policy, data governance, programme management and incident response. It covers stakeholder considerations, industry frameworks and regulatory requirements; developing AI-related strategies, policies and procedures; managing the AI asset and data life cycle; building and managing an AI security programme; and establishing business continuity and incident response.
+Module 1 prepares learners to advise stakeholders on AI security through effective policy, data governance, programme management and incident response. It covers stakeholder considerations, industry frameworks and regulatory requirements; developing AI-related strategies, policies and procedures; managing the AI asset and data life cycle; building and managing an AI security programme; and establishing business continuity and incident response.
 
 ### Sessions
 
