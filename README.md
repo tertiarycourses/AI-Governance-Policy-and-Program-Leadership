@@ -21,11 +21,11 @@
 
 ## About the programme
 
-This repository contains the public lab material for **Module 1** of the **Advanced Certificate in AI Security and Governance Management** (TGS-2026065022). Module 1 covers several topics and includes multiple labs. **Lab 2 focuses on prompt injection.**
+This repository contains the public lab material for **Module 1** of the **Advanced Certificate in AI Security and Governance Management** (TGS-2026065022). Module 1 covers several topics and includes multiple labs. **Topic 1 includes Lab 2, which focuses on prompt injection.**
 
 The part-time programme runs for 117 learning hours over about 3.5 months. Learners practise making AI security decisions by identifying owners, assessing risks and deciding whether a system is ready to launch.
 
-The programme has three modules. Each has 12 three-hour teaching sessions and one three-hour module assessment (39 hours per module).
+The programme has three modules. Each runs for about one month and includes 12 three-hour teaching sessions plus a three-hour module assessment, for 39 hours per module.
 
 | Module | Sessions | Title | Focus |
 |---|---|---|---|
